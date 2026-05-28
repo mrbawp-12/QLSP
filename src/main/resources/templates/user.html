@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User - Danh sach san pham</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <header class="topbar">
+        <div>
+            <h1>USER</h1>
+            <p class="muted">Xem, tim kiem va sap xep san pham theo gia.</p>
+        </div>
+        <a class="link-button" th:href="@{/login}">Dang xuat</a>
+    </header>
+
+    <section class="panel">
+        <form th:action="@{/user}" method="get" class="search-form">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Nhap ten san pham can tim">
+            <input type="hidden" name="priceSort" th:value="${priceSort}">
+            <button type="submit">Tim kiem</button>
+            <a class="link-button secondary" th:href="@{/user}">Lam moi</a>
+        </form>
+
+        <div class="actions spacing-top">
+            <a class="link-button secondary" th:href="@{/user(keyword=${keyword}, priceSort='asc')}">Gia tang dan</a>
+            <a class="link-button secondary" th:href="@{/user(keyword=${keyword}, priceSort='desc')}">Gia giam dan</a>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Danh sach san pham</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ten san pham</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.quantity}"></td>
+                <td th:text="${product.price}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(products)}">
+                <td colspan="4" class="empty">Khong tim thay san pham phu hop.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

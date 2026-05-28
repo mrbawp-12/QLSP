@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quan ly san pham</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <header class="topbar">
+        <div>
+            <h1>ADMIN</h1>
+            <p class="muted">Xem, them, sua, xoa va sap xep san pham theo so luong.</p>
+        </div>
+        <a class="link-button" th:href="@{/login}">Dang xuat</a>
+    </header>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <section class="grid">
+        <div class="panel">
+            <h2>Them san pham</h2>
+            <form th:action="@{/admin/products/add}" th:object="${newProduct}" method="post" class="form">
+                <label for="add-name">Ten san pham</label>
+                <input id="add-name" type="text" th:field="*{name}" required>
+
+                <label for="add-quantity">So luong</label>
+                <input id="add-quantity" type="number" th:field="*{quantity}" min="0" required>
+
+                <label for="add-price">Gia</label>
+                <input id="add-price" type="number" th:field="*{price}" min="1" step="0.01" required>
+
+                <button type="submit">Them</button>
+            </form>
+        </div>
+
+        <div class="panel" th:if="${editProduct != null}">
+            <h2>Sua san pham</h2>
+            <form th:action="@{/admin/products/update}" th:object="${editProduct}" method="post" class="form">
+                <input type="hidden" th:field="*{id}">
+
+                <label for="edit-name">Ten san pham</label>
+                <input id="edit-name" type="text" th:field="*{name}" required>
+
+                <label for="edit-quantity">So luong</label>
+                <input id="edit-quantity" type="number" th:field="*{quantity}" min="0" required>
+
+                <label for="edit-price">Gia</label>
+                <input id="edit-price" type="number" th:field="*{price}" min="1" step="0.01" required>
+
+                <div class="actions">
+                    <button type="submit">Luu thay doi</button>
+                    <a class="link-button secondary" th:href="@{/admin}">Huy</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <h2>Danh sach san pham</h2>
+            <div class="actions">
+                <a class="link-button secondary" th:href="@{/admin(quantitySort='asc')}">Gia tang dan</a>
+                <a class="link-button secondary" th:href="@{/admin(quantitySort='desc')}">Gia giam dan</a>
+                <a class="link-button secondary" th:href="@{/admin}">Mac dinh</a>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ten san pham</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Thao tac</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.quantity}"></td>
+                <td th:text="${product.price}"></td>
+                <td class="table-actions">
+                    <a th:href="@{/admin/products/edit/{id}(id=${product.id}, quantitySort=${quantitySort})}">Sua</a>
+                    <a class="danger" th:href="@{/admin/products/delete/{id}(id=${product.id})}"
+                       onclick="return confirm('Ban co chac muon xoa san pham nay?')">Xoa</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(products)}">
+                <td colspan="5" class="empty">Chua co san pham.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
